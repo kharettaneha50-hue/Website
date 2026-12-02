@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+header { text-align: center; padding: 32px 16px 8px; }
+header h1 { margin: 0; font-size: 2rem; }
+header p { color: #94a3b8; margin-top: 6px; }
+
+main { max-width: 900px; margin: 0 auto; padding: 16px; }
+
+.card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.card h2 { margin-top: 0; font-size: 1.15rem; color: #38bdf8; }
+
+form { display: flex; gap: 12px; flex-wrap: wrap; }
+input[type="file"] {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px;
+  background: #0f172a;
+  border: 1px dashed #475569;
+  border-radius: 8px;
+  color: #e2e8f0;
+}
+button {
+  background: #0ea5e9;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button:hover { background: #0284c7; }
+button:disabled { background: #475569; cursor: not-allowed; }
+
+.status { margin: 12px 0 0; min-height: 1.2em; color: #fbbf24; }
+.status.error { color: #f87171; }
+
+.hidden { display: none; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+td { padding: 8px; border-bottom: 1px solid #334155; vertical-align: top; }
+td:first-child { width: 35%; color: #94a3b8; font-weight: 600; }
+td:last-child { word-break: break-all; font-family: Consolas, monospace; }
+
+.verdict {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.verdict.low    { background: #14532d; color: #bbf7d0; }
+.verdict.medium { background: #713f12; color: #fde68a; }
+.verdict.high   { background: #7f1d1d; color: #fecaca; }
+
+.images { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+figure { margin: 0; text-align: center; }
+figure img { width: 100%; border-radius: 8px; border: 1px solid #334155; background: #000; }
+figcaption { margin-top: 6px; font-size: 0.85rem; color: #94a3b8; }
+
+#flags { padding-left: 20px; color: #fbbf24; }
+
+footer { text-align: center; color: #64748b; padding: 20px; font-size: 0.85rem; }
+
+@media (max-width: 600px) {
+  .images { grid-template-columns: 1fr; }
+}
+
+#cm-img { max-width: 100%; }

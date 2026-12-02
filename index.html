@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Forgery Detector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🔍 Image Forgery Detector</h1>
+    <p>Detect edited, spliced and copy-move forged images using forensic techniques.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Upload Image</h2>
+      <form id="upload-form">
+        <input type="file" id="image-input" accept="image/*" required />
+        <button type="submit" id="analyze-btn">Analyze</button>
+      </form>
+      <p id="status" class="status"></p>
+    </section>
+
+    <div id="results" class="hidden">
+      <section class="card">
+        <h2>2. File Details &amp; Hashes</h2>
+        <table id="info-table"></table>
+      </section>
+
+      <section class="card">
+        <h2>3. Splicing / Editing Check (ELA)</h2>
+        <div id="verdict" class="verdict"></div>
+        <div class="images">
+          <figure>
+            <img id="original-img" alt="Original" />
+            <figcaption>Original</figcaption>
+          </figure>
+          <figure>
+            <img id="ela-img" alt="ELA result" />
+            <figcaption>ELA result (bright patches = suspicious)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4. Copy-Move Forgery Check</h2>
+        <div id="cm-verdict" class="verdict"></div>
+        <figure>
+          <img id="cm-img" alt="Copy-move result" />
+          <figcaption>Red areas = duplicated regions found in the same image</figcaption>
+        </figure>
+      </section>
+
+      <section class="card">
+        <h2>5. Metadata (EXIF)</h2>
+        <ul id="flags"></ul>
+        <table id="exif-table"></table>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Note: ELA is an indicator, not proof. Always verify results manually.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
